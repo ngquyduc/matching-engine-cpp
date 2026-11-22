@@ -1,9 +1,44 @@
 # Exchange Matching Engine in C++
 
-## Contributors
+## Author
 
-- Nguyen Quy Duc
-- Nguyen Van Binh 
+Nguyen Quy Duc
+
+The first version was a CS3211 assignment, written with Nguyen Van Binh. Everything after that is mine.
+
+## Why I'm still working on this
+
+I liked this project a lot when I did it for class. Now I'm using it to practise C++ again. I want to see how far I can take it.
+
+## Progress
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Save expected outputs for tests | Done |
+| 2 | New order book with faster cancel; market, IOC, FOK and replace orders | Planned |
+| 3 | Simple reference engine to compare against; random tests; multi-client tests | Planned |
+| 4 | Clean up the engine and fix input bugs | Planned |
+| 5 | Faster output | Planned |
+| 6 | CMake and CI | Planned |
+| 7 | Benchmarks | Planned |
+| 8 | Two ways to run orders in parallel: one thread per instrument group, and finer locks | Planned |
+| 9 | Faster data layout | Planned |
+| 10 | Final write-up with results | Planned |
+
+The sections below "Tests" describe the old course version.
+
+## Tests
+
+```bash
+make
+scripts/golden/check.sh
+```
+
+`check.sh` runs 17 input files through the engine. It compares each output with the saved one in `tests/golden/`. Timestamps are ignored.
+
+To save new expected outputs after an intended change: `scripts/golden/record.sh`.
+
+Multi-client tests come in step 3.
 
 ## Overview
 
