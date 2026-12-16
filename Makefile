@@ -16,6 +16,21 @@ engine: $(SRCS:%=$(BUILDDIR)/%.o)
 client: $(BUILDDIR)/client.cpp.o
 	$(LINK.cc) $^ $(LOADLIBES) $(LDLIBS) -o $@
 
+# make test: unit tests, then OrderBook replay, then the real engine over sockets.
+.PHONY: test
+test: engine client $(BUILDDIR)/order_book_test $(BUILDDIR)/replay
+	./$(BUILDDIR)/order_book_test
+	scripts/golden/replay_check.sh
+	scripts/golden/check.sh
+
+TEST_HEADERS = order_book.hpp tests/check.hpp tests/book_driver.hpp
+
+$(BUILDDIR)/order_book_test: tests/order_book_test.cpp $(TEST_HEADERS) | $(BUILDDIR)
+	$(CXX) $(CXXFLAGS) -I. $< -o $@
+
+$(BUILDDIR)/replay: tests/replay.cpp $(TEST_HEADERS) | $(BUILDDIR)
+	$(CXX) $(CXXFLAGS) -I. $< -o $@
+
 .PHONY: clean
 clean:
 	rm -rf $(BUILDDIR)
