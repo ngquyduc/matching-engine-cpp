@@ -15,9 +15,9 @@ I liked this project a lot when I did it for class. Now I'm using it to practise
 | # | Step | Status |
 |---|---|---|
 | 1 | Save expected outputs for tests | Done |
-| 2 | New order book with faster cancel; market, IOC, FOK and replace orders | Planned |
+| 2 | New order book with faster cancel; market, IOC, FOK and replace orders | In progress: book and tests done, new order types next |
 | 3 | Simple reference engine to compare against; random tests; multi-client tests | Planned |
-| 4 | Clean up the engine and fix input bugs | Planned |
+| 4 | Clean up the engine and fix input bugs | In progress: no globals, input checks, duplicate ids done |
 | 5 | Faster output | Planned |
 | 6 | CMake and CI | Planned |
 | 7 | Benchmarks | Planned |
@@ -30,11 +30,14 @@ The sections below "Tests" describe the old course version.
 ## Tests
 
 ```bash
-make
-scripts/golden/check.sh
+make test
 ```
 
-`check.sh` runs 17 input files through the engine. It compares each output with the saved one in `tests/golden/`. Timestamps are ignored.
+This runs three things:
+
+1. Unit tests for the order book (`tests/order_book_test.cpp`).
+2. Replay: 17 input files go through the order book alone, with no engine and no sockets. Each output must match the saved one in `tests/golden/`.
+3. The same 17 files go through the real engine over sockets (`scripts/golden/check.sh`). Timestamps are ignored.
 
 To save new expected outputs after an intended change: `scripts/golden/record.sh`.
 
