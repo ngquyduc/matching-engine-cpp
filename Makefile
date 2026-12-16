@@ -28,6 +28,15 @@ TEST_HEADERS = order_book.hpp tests/check.hpp tests/book_driver.hpp
 $(BUILDDIR)/order_book_test: tests/order_book_test.cpp $(TEST_HEADERS) | $(BUILDDIR)
 	$(CXX) $(CXXFLAGS) -I. $< -o $@
 
+# Tests for market, IOC, FOK and replace. Kept out of `make test` until the
+# order types are written; then add it there.
+.PHONY: test-order-types
+test-order-types: $(BUILDDIR)/order_types_test
+	./$(BUILDDIR)/order_types_test
+
+$(BUILDDIR)/order_types_test: tests/order_types_test.cpp $(TEST_HEADERS) | $(BUILDDIR)
+	$(CXX) $(CXXFLAGS) -I. $< -o $@
+
 $(BUILDDIR)/replay: tests/replay.cpp $(TEST_HEADERS) | $(BUILDDIR)
 	$(CXX) $(CXXFLAGS) -I. $< -o $@
 

@@ -55,6 +55,56 @@ public:
 		return count;
 	}
 
+	// ---- New order types. Bodies are stubs: this is your part. ----
+	// Tests: make test-order-types (tests/order_types_test.cpp).
+
+	// Market order: matches at any price until it is filled or the other
+	// side is empty. Never rests. Returns the count that was not filled.
+	template <typename Sink>
+	Qty market(Side side, OrderId id, Qty count, Sink& sink)
+	{
+		(void) side, (void) id, (void) sink;
+		return count;  // TODO
+	}
+
+	// Immediate-or-cancel: like add(), but the part that does not fill right
+	// away is dropped instead of resting. Returns the count that was not filled.
+	template <typename Sink>
+	Qty ioc(Side side, OrderId id, Price price, Qty count, Sink& sink)
+	{
+		(void) side, (void) id, (void) price, (void) sink;
+		return count;  // TODO
+	}
+
+	// Fill-or-kill: if the whole count can fill now at `price` or better, it
+	// trades like add(). Otherwise nothing happens at all (no trades).
+	// Returns true if it filled.
+	template <typename Sink>
+	bool fok(Side side, OrderId id, Price price, Qty count, Sink& sink)
+	{
+		(void) side, (void) id, (void) price, (void) count, (void) sink;
+		return false;  // TODO
+	}
+
+	enum class ReplaceResult
+	{
+		Rejected,   // unknown id, or new count is 0
+		KeptPlace,  // same price, count not bigger: changed in place
+		LostPlace,  // removed and added again as a new limit order
+	};
+
+	// Changes a resting order to `new_price` and `new_count` (the new count
+	// still to fill). Same price and a count that is not bigger: keeps its
+	// place in line. Anything else: goes to the back of the line at the new
+	// price, and may trade right away like add(). The order keeps its id, and
+	// its execution ids keep counting from where they were.
+	template <typename Sink>
+	ReplaceResult replace(OrderId id, Price new_price, Qty new_count, Sink& sink)
+	{
+		(void) id, (void) new_price, (void) new_count, (void) sink;
+		return ReplaceResult::Rejected;  // TODO
+	}
+
 	bool cancel(OrderId id)
 	{
 		auto it = index_.find(id);
